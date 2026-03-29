@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVARA Clothing — Frocks, Tops & Co-ords</title>
+<meta name="description" content="EVARA Clothing — Premium embroidered kurtis, designer jeans, skirts & tank tops. Desi fashion reimagined for the modern Indian woman. Handcrafted in Hyderabad.">
+<meta property="og:title" content="EVARA — Desi Fashion Reimagined">
+<meta property="og:description" content="Premium embroidered kurtis, jeans & modern Indian wear. Traditional craft meets contemporary style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Cormorant Garamond: elegant high-contrast display serif — luxury fashion editorial -->
+<!-- DM Sans: refined geometric sans for UI / body copy -->
+<!-- Playfair Display: dramatic italic accents -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESET & ROOT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+:root {
+  --ivory:    #F9F5EF;
+  --warm:     #F3EDE3;
+  --parchment:#EAE2D4;
+  --terra:    #B8623A;
+  --terra-l:  #D4896A;
+  --wine:     #5C2230;
+  --gold:     #B8943A;
+  --gold-l:   #D4C07A;
+  --sage:     #7A8A6E;
+  --ink:      #1C1410;
+  --mid:      #5A4A40;
+  --muted:    #9A8878;
+  --rule:     rgba(184,98,58,0.12);
+  --serif:    'Cormorant Garamond', 'Georgia', serif;
+  --sans:     'DM Sans', 'Helvetica Neue', sans-serif;
+  --accent:   'Playfair Display', 'Georgia', serif;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a, button { cursor: pointer !important; }
+img { display: block; max-width: 100%; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CUSTOM CURSOR — refined dot + ring
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#cur {
+  position: fixed; width: 6px; height: 6px;
+  background: var(--terra); border-radius: 50%;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .3s, transform .2s;
+}
+#curR {
+  position: fixed; width: 28px; height: 28px;
+  border: 1px solid var(--terra); border-radius: 50%;
+  pointer-events: none; z-index: 99998;
+  transform: translate(-50%,-50%); opacity: .45;
+  transition: opacity .3s, transform .2s;
+}
+/* Hide custom cursor on touch devices — they have no mouse */
+@media (hover: none), (pointer: coarse) {
+  #cur, #curR { display: none !important; }
+  * { cursor: auto !important; }
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LOADER — luxury brand intro
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#loader {
+  position: fixed; inset: 0; background: var(--ink);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 24px;
+  z-index: 999999; transition: opacity 1s ease, visibility 1s ease;
+}
+#loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
+.ld-name {
+  font-family: var(--serif); font-weight: 400;
+  font-size: 52px; letter-spacing: .45em; color: var(--ivory);
+  text-transform: uppercase; animation: ldFade 2s ease forwards;
+  opacity: 0;
+}
+.ld-tag {
+  font-family: var(--sans); font-weight: 200;
+  font-size: 11px; letter-spacing: .5em; color: var(--terra-l);
+  text-transform: uppercase; opacity: 0;
+  animation: ldFade 2s .4s ease forwards;
+}
+.ld-bar { width: 0; height: 1px; background: var(--terra); animation: ldLine 2s .3s ease forwards; }
+@keyframes ldFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ldLine { to { width: 120px; } }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PROGRESS BAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+#prog {
+  position: fixed; top: 0; left: 0;
+  height: 1px; background: var(--terra);
+  width: 0%; z-index: 99997;
+  transition: width .08s linear;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAVIGATION — ultra-minimal luxury
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 60px;
+  transition: background .5s, padding .4s, transform .4s;
+}
+nav.solid {
+  background: rgba(249,245,239,.97);
+  backdrop-filter: blur(16px) saturate(1.4);
+  padding: 20px 60px;
+  border-bottom: 1px solid var(--rule);
+}
+nav.hide { transform: translateY(-105%); }
+
+.nav-brand {
+  font-family: var(--serif); font-weight: 400; font-size: 21px;
+  letter-spacing: .5em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+}
+.nav-brand em { color: var(--terra); font-style: normal; }
+
+.nav-links { display: flex; gap: 44px; list-style: none; }
+.nav-links a {
+  font-family: var(--sans); font-weight: 300; font-size: 10.5px;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--mid); text-decoration: none;
+  position: relative; transition: color .3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--terra);
+  transition: width .35s ease;
+}
+.nav-links a:hover, .nav-links a.act { color: var(--terra); }
+.nav-links a:hover::after, .nav-links a.act::after { width: 100%; }
+
+.nav-right { display: flex; align-items: center; gap: 28px; }
+.nav-cta {
+  font-family: var(--sans); font-weight: 300; font-size: 10.5px;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--terra); text-decoration: none;
+  border-bottom: 1px solid var(--terra);
+  padding-bottom: 2px; transition: color .3s, border-color .3s;
+}
+.nav-cta:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Hamburger */
+.hbg { display: none; flex-direction: column; gap: 6px; background: none; border: none; }
+.hbg span { display: block; width: 22px; height: 1px; background: var(--ink); transition: all .35s; }
+.hbg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hbg.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hbg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile full-screen menu */
+.mob-menu {
+  position: fixed; inset: 0; background: var(--ivory); z-index: 999;
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 40px; opacity: 0; transition: opacity .4s;
+}
+.mob-menu.open { display: flex; opacity: 1; }
+.mob-menu a {
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: clamp(36px, 7vw, 56px); color: var(--ink);
+  text-decoration: none; letter-spacing: .03em;
+  transition: color .3s;
+}
+.mob-menu a:hover { color: var(--terra); }
+.mob-sub {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .4em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: -20px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FLOATING ELEMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.wa-btn {
+  position: fixed; bottom: 36px; right: 36px; width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--terra), var(--wine));
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  text-decoration: none; z-index: 9990;
+  box-shadow: 0 4px 20px rgba(184,98,58,.45);
+  transition: transform .3s, box-shadow .3s;
+}
+.wa-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(184,98,58,.6); }
+.wa-btn svg { width: 22px; height: 22px; stroke: var(--ivory); fill: none; }
+
+.dk-btn {
+  position: fixed; bottom: 36px; left: 36px; width: 48px; height: 26px;
+  background: var(--ink); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 13px; cursor: pointer !important; z-index: 9990;
+  display: flex; align-items: center; padding: 3px;
+  transition: background .3s;
+}
+.dk-btn::after {
+  content: ''; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ivory); transition: transform .3s ease;
+}
+body.dark .dk-btn { background: var(--terra); }
+body.dark .dk-btn::after { transform: translateX(22px); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DARK MODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+body.dark {
+  --ivory: #100E0C; --warm: #161210; --parchment: #1C1814;
+  --ink: #EDE8E0; --mid: #B8A898; --muted: #786A60;
+  --rule: rgba(255,255,255,.1);
+}
+
+/* Nav */
+body.dark nav { background: transparent; }
+body.dark nav.solid { background: rgba(14,12,10,.97); border-bottom: 1px solid rgba(255,255,255,.08); }
+body.dark .nav-brand, body.dark .nav-links a { color: #EDE8E0; }
+body.dark .nav-cta { color: #EDE8E0; border-color: rgba(255,255,255,.25); }
+
+/* Hero left */
+body.dark .hero-left { background: #100E0C; }
+body.dark .hero-wordmark { color: #EDE8E0; }
+body.dark .hero-sub { color: #B8A898; }
+body.dark .overline { color: var(--terra); }
+body.dark .body-text { color: #B8A898; }
+body.dark .arrow-link { color: #B8A898; }
+body.dark .hstat-lbl { color: #786A60; }
+
+/* Products section */
+body.dark .products { background: #100E0C; }
+body.dark .pc-info { background: #161210; }
+body.dark .pc-cat { color: #786A60; }
+body.dark .pc-name { color: #EDE8E0; }
+body.dark .pc-desc { color: #B8A898; }
+body.dark .pc-price { color: rgba(237,232,224,.55); }
+body.dark .heading { color: #EDE8E0; }
+
+/* Editorial */
+body.dark .editorial-intro { background: #100E0C; }
+body.dark .ei-big { color: #EDE8E0; }
+body.dark .ei-body { color: #B8A898; }
+body.dark .eiv { border-color: rgba(255,255,255,.1); }
+body.dark .eiv-title { color: #EDE8E0; }
+body.dark .eiv-text { color: #B8A898; }
+
+/* Craft & Materials */
+body.dark .craft-materials { background: #161210; }
+body.dark .cm-step-title { color: #EDE8E0; }
+body.dark .cm-step-desc { color: #B8A898; }
+body.dark .cm-fab-name { color: #EDE8E0; }
+body.dark .cm-fab-desc { color: #B8A898; }
+body.dark .cm-divider { background: rgba(255,255,255,.1); }
+body.dark .fab-body { background: #1C1814; }
+
+/* Reviews */
+body.dark .tc-card { background: #161210; border-color: rgba(255,255,255,.06); }
+body.dark .tc-text { color: rgba(237,232,224,.7); }
+body.dark .tc-name { color: #EDE8E0; }
+
+/* Instagram / Style Stories */
+body.dark .insta-stories { background: #161210; }
+body.dark .is-header .heading { color: #EDE8E0; }
+
+/* Press */
+body.dark .press { background: #100E0C; border-color: rgba(255,255,255,.08); }
+body.dark .press-lbl { color: #786A60; }
+body.dark .press-logo { color: rgba(237,232,224,.3); }
+
+/* Footer — the main problem area */
+body.dark footer { background: #0A0806; }
+body.dark .foot-logo { color: #EDE8E0; }
+body.dark .foot-tagline { color: #786A60; }
+body.dark .foot-col-title { color: #B8A898; }
+body.dark .foot-links a { color: #786A60; }
+body.dark .foot-links a:hover { color: #EDE8E0; }
+body.dark .foot-copy { color: #504540; }
+body.dark .fs { color: #786A60; border-color: rgba(255,255,255,.1); }
+body.dark .fs:hover { color: #EDE8E0; border-color: #EDE8E0; }
+body.dark .foot-top { border-color: rgba(255,255,255,.06); }
+body.dark .foot-bottom { border-color: rgba(255,255,255,.06); }
+
+/* Marquee */
+body.dark .marquee { background: #0A0806; }
+
+/* Mobile menu */
+body.dark .mob-menu { background: #100E0C; }
+body.dark .mob-menu .ml { color: #EDE8E0; }
+
+/* Loader */
+body.dark #loader { background: #100E0C; }
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SCROLL REVEAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .22s; }
+.d3 { transition-delay: .34s; } .d4 { transition-delay: .46s; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TYPOGRAPHY SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+/* Overline / label */
+.overline {
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .45em; text-transform: uppercase; color: var(--terra);
+  display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+}
+.overline::before { content: ''; width: 30px; height: 1px; background: var(--terra); }
+
+/* Display headline — Cormorant Garamond, italic, large */
+/* CG is delicate — use weight 400 min and larger sizes for presence */
+.display {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(56px, 7.5vw, 100px);
+  line-height: 1.02; letter-spacing: -.01em; color: var(--ink);
+}
+.display em { font-style: italic; color: var(--terra); }
+.display .stroke { -webkit-text-stroke: 1.5px var(--ink); color: transparent; }
+
+/* Section heading */
+.heading {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(38px, 4.8vw, 64px);
+  line-height: 1.08; letter-spacing: .01em; color: var(--ink);
+}
+.heading em { font-style: italic; color: var(--terra); }
+
+/* Body */
+.body-text {
+  font-family: var(--sans); font-weight: 300; font-size: 14px;
+  line-height: 1.85; color: var(--mid);
+}
+
+/* Arrow link */
+.arrow-link {
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--mid); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: color .3s, gap .3s;
+}
+.arrow-link::after { content: '→'; font-size: 14px; transition: transform .3s; }
+.arrow-link:hover { color: var(--terra); gap: 16px; }
+
+/* Primary button */
+.btn {
+  display: inline-block; padding: 15px 48px;
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .3em; text-transform: uppercase; text-decoration: none;
+  position: relative; overflow: hidden; transition: color .4s;
+}
+.btn-fill { background: var(--ink); color: var(--ivory); }
+.btn-fill::before { content: ''; position: absolute; inset: 0; background: var(--terra); transform: translateX(-101%); transition: transform .45s ease; }
+.btn-fill:hover::before { transform: translateX(0); }
+.btn-fill span { position: relative; z-index: 1; }
+.btn-outline {
+  border: 1px solid var(--mid); color: var(--mid);
+  transition: border-color .3s, color .3s;
+}
+.btn-outline:hover { border-color: var(--terra); color: var(--terra); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO — Jacquemus-inspired generous whitespace
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hero {
+  height: 100vh; max-height: 100vh; padding-top: 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 80px 60px 60px; position: relative; z-index: 2;
+  overflow: hidden;
+}
+
+/* EVARA in large Cormorant Garamond — italic for display, upright for contrast */
+.hero-wordmark {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(56px, 7.5vw, 112px);
+  line-height: .90; letter-spacing: .06em;
+  color: var(--ink); margin-bottom: 24px;
+  position: relative;
+}
+.hero-wordmark .italic { font-style: italic; color: var(--terra); }
+.hero-wordmark .light { opacity: .18; font-style: italic; }
+/* Large decorative number — like luxury fashion houses put season stamps */
+.hero-season {
+  position: absolute; top: -20px; right: -40px;
+  font-family: var(--serif); font-weight: 300;
+  font-size: 200px; line-height: 1; color: var(--parchment);
+  letter-spacing: -.05em; pointer-events: none; user-select: none;
+  z-index: -1;
+}
+
+.hero-sub { margin-bottom: 32px; max-width: 380px; }
+.hero-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; margin-bottom: 36px; }
+
+.hero-stats { display: flex; gap: 0; padding-top: 40px; border-top: 1px solid var(--rule); }
+.hstat { flex: 1; padding: 0 32px; border-right: 1px solid var(--rule); }
+.hstat:first-child { padding-left: 0; }
+.hstat:last-child { border-right: none; }
+.hstat-num {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: 44px; color: var(--terra); display: block; line-height: 1;
+}
+.hstat-lbl {
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
+  margin-top: 6px; display: block;
+}
+
+/* Hero right — large warm gradient panel with figure */
+.hero-right {
+  position: relative; overflow: hidden;
+  background: linear-gradient(150deg, var(--gold-l) 0%, var(--terra-l) 40%, var(--wine) 100%);
+  height: 100%;
+}
+/* ── HERO RIGHT MOBILE */
+
+/* ── HERO LOOKBOOK SLIDER (full right panel replacement) */
+.hero-right {
+  position: relative; overflow: hidden; height: 100%;
+}
+
+/* Track holds all slides side by side */
+.hs-track {
+  display: flex; height: 100%;
+  transition: transform 0.75s cubic-bezier(0.77,0,0.18,1);
+  will-change: transform;
+}
+
+/* Each slide fills the full panel */
+.hs-slide {
+  flex-shrink: 0; width: 100%; height: 100%;
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.hs-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.75s ease;
+}
+.hs-slide:hover .hs-bg { transform: scale(1.04); }
+
+/* Garment figure — constrain so it never overflows */
+.hs-fig {
+  position: relative; z-index: 2;
+  width: auto; max-width: 62%; max-height: 82%;
+  object-fit: contain; margin-bottom: 0;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.28));
+  transition: transform 0.75s ease;
+}
+.hs-slide:hover .hs-fig { transform: translateY(-10px); }
+
+/* Slide info — bottom overlay */
+.hs-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+  padding: 60px 44px 44px;
+  background: linear-gradient(to top, rgba(20,12,8,.82) 0%, rgba(20,12,8,.3) 50%, transparent 100%);
+}
+.hs-tag {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .38em; text-transform: uppercase;
+  color: var(--gold-l); margin-bottom: 8px;
+}
+.hs-name {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: clamp(28px, 3vw, 42px); color: #fff;
+  line-height: 1.1; margin-bottom: 8px;
+}
+.hs-desc {
+  font-family: var(--sans); font-weight: 300; font-size: 13px;
+  color: rgba(255,255,255,.55); letter-spacing: .04em;
+}
+
+/* Prev / Next arrows */
+.hs-arrow {
+  position: absolute; top: 50%; z-index: 10;
+  transform: translateY(-50%);
+  width: 48px; height: 48px;
+  background: rgba(249,245,239,.12);
+  border: 1px solid rgba(249,245,239,.25);
+  color: rgba(249,245,239,.85);
+  font-size: 18px; cursor: pointer !important;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .3s, border-color .3s, color .3s;
+  backdrop-filter: blur(8px);
+}
+.hs-arrow:hover { background: var(--terra); border-color: var(--terra); color: #fff; }
+.hs-prev { left: 20px; }
+.hs-next { right: 20px; }
+
+/* Dot indicators */
+.hs-dots {
+  position: absolute; bottom: 44px; right: 44px; z-index: 10;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.hs-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(249,245,239,.35);
+  cursor: pointer !important;
+  transition: background .35s, transform .35s, height .35s;
+}
+.hs-dot.active {
+  background: var(--ivory);
+  height: 18px; border-radius: 3px;
+}
+
+/* Slide counter top-right */
+.hs-counter {
+  position: absolute; top: 32px; right: 44px; z-index: 10;
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: 14px; letter-spacing: .08em;
+  color: rgba(249,245,239,.5);
+}
+
+/* Vertical label left edge */
+.hs-vert-label {
+  position: absolute; top: 50%; left: 20px; z-index: 10;
+  transform: translateY(-50%) rotate(-90deg);
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .35em; text-transform: uppercase;
+  color: rgba(249,245,239,.3);
+  white-space: nowrap; pointer-events: none;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MARQUEE / TICKER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.marquee {
+  padding: 16px 0;
+  background: var(--ink); overflow: hidden; white-space: nowrap;
+}
+.marquee-track { display: inline-flex; animation: marqueeAnim 28s linear infinite; }
+.marquee-item {
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: 15px; color: rgba(249,245,239,.7);
+  padding: 0 48px; display: inline-flex; align-items: center; gap: 20px;
+}
+.marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
+@keyframes marqueeAnim { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EDITORIAL INTRO — full-width typographic statement
+   (Inspired by The Row, Bottega Veneta)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.editorial-intro {
+  padding: 120px 60px;
+  display: grid; grid-template-columns: 1fr 2fr;
+  gap: 80px; align-items: end;
+  border-bottom: 1px solid var(--rule);
+}
+.ei-left { }
+.ei-right { }
+.ei-big {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(52px, 7vw, 92px);
+  line-height: 1.0; letter-spacing: .01em; color: var(--ink);
+}
+.ei-big em { font-style: italic; color: var(--terra); display: block; }
+.ei-body { font-family: var(--sans); font-weight: 300; font-size: 15px; line-height: 1.9; color: var(--mid); max-width: 560px; }
+.ei-values { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+.eiv { border-left: 1px solid var(--rule); padding-left: 20px; }
+.eiv-title {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: 17px; color: var(--ink); margin-bottom: 6px;
+}
+.eiv-desc { font-family: var(--sans); font-weight: 300; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRODUCT GRID — luxe editorial
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.products { padding: 100px 60px; }
+.prod-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 60px; }
+
+/* 3-across asymmetric grid — first item taller */
+.prod-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 320px 320px;
+  gap: 4px;
+}
+.pc {
+  position: relative; overflow: hidden;
+  background: var(--warm);
+  display: flex; flex-direction: column;
+}
+/* Card 1 — Kurtis: col 1, spans both rows */
+.pc:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+/* Card 2 — Jeans: col 2, row 1 */
+.pc:nth-child(2) { grid-column: 2; grid-row: 1; }
+/* Card 3 — Skirts: col 3, row 1 */
+.pc:nth-child(3) { grid-column: 3; grid-row: 1; }
+/* Card 4 — Tank Tops: col 2, row 2 — spans cols 2 AND 3 to fill the gap */
+.pc:nth-child(4) { grid-column: 2 / span 2; grid-row: 2; }
+
+/* pc-img fills the entire card — no leftover space */
+.pc-img {
+  position: relative; overflow: hidden;
+  flex: 1; width: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+  min-height: 0; /* critical: lets flex child shrink properly */
+}
+
+.pc-bg { position: absolute; inset: 0; transition: transform .7s ease; }
+.pc:hover .pc-bg { transform: scale(1.05); }
+
+/* Gradient backgrounds — warm, earthy */
+.pc-bg-1 { background: linear-gradient(155deg, #F0D8C0 0%, #C4704A 50%, #5C2230 100%); }
+.pc-bg-2 { background: linear-gradient(155deg, #D0D8E8 0%, #7090A8 50%, #283850 100%); }
+.pc-bg-3 { background: linear-gradient(155deg, #D0DCC8 0%, #7A9870 50%, #304828 100%); }
+.pc-bg-4 { background: linear-gradient(155deg, #EEE0C0 0%, #C8A050 50%, #785020 100%); }
+
+/* Garment SVG in each card */
+.pc-gmt {
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 58%; filter: drop-shadow(0 24px 48px rgba(0,0,0,.22));
+  transition: transform .7s ease;
+}
+.pc:hover .pc-gmt { transform: translateX(-50%) translateY(-12px); }
+
+/* Quick shop pill — appears on hover */
+.pc-pill {
+  position: absolute; top: 20px; right: 20px;
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .2em; text-transform: uppercase;
+  background: var(--ivory); color: var(--ink); padding: 8px 18px;
+  opacity: 0; transform: translateY(-6px); transition: all .35s;
+}
+.pc:hover .pc-pill { opacity: 1; transform: translateY(0); }
+
+.pc-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 48px 22px 20px;
+  background: linear-gradient(to top, rgba(20,12,8,.92) 0%, rgba(20,12,8,.6) 50%, transparent 100%);
+}
+.pc-cat {
+  font-family: var(--sans); font-weight: 200; font-size: 9px;
+  letter-spacing: .32em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 5px;
+}
+.pc-name {
+  font-family: var(--accent); font-weight: 400; font-size: 22px;
+  color: #fff; font-style: italic; margin-bottom: 4px;
+  line-height: 1.15;
+}
+.pc-desc {
+  font-family: var(--sans); font-weight: 200; font-size: 11px;
+  color: rgba(255,255,255,.5); margin-bottom: 14px;
+}
+/* Price + CTA row */
+.pc-price {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap;
+}
+.pc-price-val {
+  font-family: var(--sans); font-weight: 500; font-size: 15px;
+  color: #fff; letter-spacing: .02em;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 5px 12px;
+  backdrop-filter: blur(4px);
+}
+.pc-wa {
+  font-family: var(--sans); font-weight: 400; font-size: 10px;
+  letter-spacing: .18em; text-transform: uppercase;
+  background: var(--terra); color: var(--ivory);
+  padding: 7px 14px;
+  transition: background .25s;
+  white-space: nowrap;
+}
+.pc:hover .pc-wa { background: #fff; color: var(--terra); }
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FEATURED COLLECTIONS — split large panels
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.feat { padding: 100px 60px; background: var(--warm); }
+.feat-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.fc { position: relative; overflow: hidden; }
+.fc-img {
+  height: 560px; position: relative; overflow: hidden;
+}
+.fc-bg { position: absolute; inset: 0; transition: transform .7s ease; }
+.fc:hover .fc-bg { transform: scale(1.04); }
+.fc-bg-1 { background: linear-gradient(145deg, #EED8C0 0%, #C4704A 42%, #3C1018 100%); }
+.fc-bg-2 { background: linear-gradient(145deg, #C8D8C8 0%, #6A8870 42%, #182818 100%); }
+.fc-emb { position: absolute; inset: 0; pointer-events: none; opacity: .12; }
+.fc-content {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 52px;
+  background: linear-gradient(to top, rgba(28,20,16,.85) 0%, rgba(28,20,16,.1) 55%, transparent 100%);
+}
+.fc-cat {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .35em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 10px;
+}
+.fc-name {
+  font-family: var(--accent); font-weight: 600; font-style: italic;
+  font-size: clamp(40px, 4.5vw, 60px); color: #fff; line-height: 1; margin-bottom: 14px;
+}
+.fc-desc { font-family: var(--sans); font-weight: 300; font-size: 13px; color: rgba(255,255,255,.55); max-width: 280px; line-height: 1.7; margin-bottom: 24px; }
+.fc-link {
+  font-family: var(--sans); font-weight: 300; font-size: 10.5px;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold-l); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px; transition: gap .3s;
+}
+.fc-link::after { content: '→'; }
+.fc-link:hover { gap: 16px; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CRAFT & MATERIALS — combined compact
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.craft-materials { padding: 72px 60px; background: var(--warm); }
+.cm-header { margin-bottom: 48px; }
+.cm-body {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 0; align-items: start;
+}
+
+/* LEFT — process */
+.cm-process { padding-right: 52px; }
+.cm-section-label {
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .32em; text-transform: uppercase; color: var(--terra);
+  margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+}
+.cm-section-label::before { content: ''; width: 20px; height: 1px; background: var(--terra); }
+.cm-steps { display: flex; flex-direction: column; }
+.cm-step {
+  display: flex; gap: 16px; padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative; overflow: hidden;
+  transition: padding-left .3s;
+}
+.cm-step:hover { padding-left: 10px; }
+.cm-step-num {
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: 28px; color: var(--parchment); line-height: 1.1;
+  min-width: 36px; transition: color .3s;
+}
+.cm-step:hover .cm-step-num { color: var(--terra); }
+.cm-step-title {
+  font-family: var(--serif); font-weight: 400; font-size: 15px;
+  color: var(--ink); margin-bottom: 4px;
+}
+.cm-step-desc { font-family: var(--sans); font-weight: 300; font-size: 12px; line-height: 1.7; color: var(--mid); }
+
+/* DIVIDER */
+.cm-divider {
+  width: 1px; background: var(--rule);
+  margin: 0 52px; align-self: stretch;
+}
+
+/* RIGHT — fabrics */
+.cm-fabrics { }
+.cm-fab-grid { display: flex; flex-direction: column; gap: 0; }
+.cm-fab {
+  display: flex; gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: center; transition: background .25s;
+}
+.cm-fab:hover { background: rgba(184,98,58,.04); padding-left: 8px; }
+.cm-fab-swatch {
+  width: 52px; height: 52px; flex-shrink: 0;
+  position: relative; overflow: hidden; border-radius: 4px;
+}
+.fs-1 { background: linear-gradient(155deg, #9A6840, #5A3818); }
+.fs-2 { background: linear-gradient(155deg, #7A9A6A, #3A5A30); }
+.fs-3 { background: linear-gradient(155deg, #8A7AAA, #4A4870); }
+.fs-4 { background: linear-gradient(155deg, #B89030, #786010); }
+.fab-pat { position: absolute; inset: 0; opacity: .25; }
+.cm-fab-info { flex: 1; }
+.cm-fab-name {
+  font-family: var(--serif); font-weight: 400; font-size: 16px;
+  color: var(--ink); display: inline; margin-right: 8px;
+}
+.cm-fab-tag {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--terra); display: inline;
+}
+.cm-fab-desc { font-family: var(--sans); font-weight: 300; font-size: 12px; line-height: 1.6; color: var(--mid); margin-top: 3px; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INSTAGRAM / STYLE STORIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.insta-stories { padding: 100px 60px; background: var(--warm); }
+.is-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.ig-follow-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--sans); font-weight: 300; font-size: 12px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--terra); text-decoration: none;
+  border-bottom: 1px solid var(--terra); padding-bottom: 3px;
+  transition: color .3s, border-color .3s;
+}
+.ig-follow-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+/* Instagram-style grid */
+.is-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 280px 280px;
+  gap: 4px;
+}
+
+/* Each post */
+.is-post {
+  position: relative; overflow: hidden; display: block;
+  text-decoration: none; cursor: pointer !important;
+}
+.is-bg { position: absolute; inset: 0; transition: transform .65s ease; }
+.is-post:hover .is-bg { transform: scale(1.06); }
+
+/* Garment silhouette */
+.is-sil {
+  position: absolute; bottom: 0; left: 50%;
+  transform: translateX(-50%); width: 50%;
+  opacity: .85; filter: drop-shadow(0 12px 28px rgba(0,0,0,.28));
+  transition: transform .65s ease; z-index: 2;
+}
+.is-post:hover .is-sil { transform: translateX(-50%) translateY(-8px); }
+
+/* Hover overlay */
+.is-overlay {
+  position: absolute; inset: 0; z-index: 3;
+  background: rgba(28,20,16,0);
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 18px 20px;
+  transition: background .35s;
+}
+.is-post:hover .is-overlay { background: rgba(28,20,16,.6); }
+.is-tag {
+  font-family: var(--sans); font-weight: 200; font-size: 9px;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold-l); margin-bottom: 5px;
+  opacity: 0; transform: translateY(6px); transition: all .35s .05s;
+}
+.is-post:hover .is-tag { opacity: 1; transform: translateY(0); }
+.is-caption {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: 18px; color: #fff; line-height: 1.1; margin-bottom: 8px;
+  opacity: 0; transform: translateY(6px); transition: all .35s .1s;
+}
+.is-post:hover .is-caption { opacity: 1; transform: translateY(0); }
+.is-action {
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold-l);
+  opacity: 0; transform: translateY(6px); transition: all .35s .15s;
+}
+.is-post:hover .is-action { opacity: 1; transform: translateY(0); }
+
+/* Wide post overlay */
+.is-overlay-wide {
+  background: linear-gradient(to top, rgba(28,20,16,.82), transparent 70%) !important;
+  opacity: 1 !important;
+  flex-direction: row; align-items: flex-end; justify-content: space-between;
+  padding: 28px 32px;
+}
+.is-badge {
+  font-family: var(--sans); font-weight: 400; font-size: 10px;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold-l); display: block; margin-bottom: 8px;
+}
+.is-caption-lg {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: clamp(22px, 2.5vw, 32px); color: #fff;
+  line-height: 1.1; display: block; margin-bottom: 6px;
+}
+.is-tag-lg {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(249,245,239,.55); display: block;
+}
+.is-action-lg {
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold-l); white-space: nowrap; flex-shrink: 0;
+  align-self: flex-end;
+  transition: color .3s;
+}
+.is-post:hover .is-action-lg { color: #fff; }
+
+/* Footer */
+.is-footer { margin-top: 28px; text-align: center; }
+.is-view-all {
+  font-family: var(--sans); font-weight: 300; font-size: 12px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--terra); text-decoration: none; transition: color .3s;
+}
+.is-view-all:hover { color: var(--ink); }
+
+/* Responsive */
+/* ================================================================
+   RESPONSIVE — TABLET  (max-width: 1100px)
+================================================================ */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   TESTIMONIALS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.testi { padding: 100px 60px; background: var(--ink); }
+.testi-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 64px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.05); }
+.tc-card {
+  padding: 44px 40px; background: var(--ink);
+  position: relative; overflow: hidden; transition: background .3s;
+}
+.tc-card:hover { background: #201810; }
+.tc-q {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: 88px; color: var(--terra); opacity: .25; line-height: .5; margin-bottom: 24px;
+}
+.tc-stars { font-size: 12px; color: var(--gold); letter-spacing: 3px; margin-bottom: 18px; }
+.tc-text {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: 15px; line-height: 1.9; color: rgba(249,245,239,.68); margin-bottom: 32px;
+}
+.tc-author { display: flex; align-items: center; gap: 14px; }
+.tc-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-style: italic; font-size: 16px;
+}
+.av-a { background: linear-gradient(135deg, var(--terra), var(--wine)); color: var(--ivory); }
+.av-b { background: linear-gradient(135deg, var(--gold), var(--terra-l)); color: var(--ink); }
+.av-c { background: linear-gradient(135deg, var(--sage), #304828); color: var(--ivory); }
+.tc-name {
+  font-family: var(--sans); font-weight: 400; font-size: 13px;
+  color: var(--ivory); display: block;
+}
+.tc-loc { font-family: var(--sans); font-weight: 300; font-size: 11px; color: var(--muted); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   AS SEEN IN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.press {
+  padding: 52px 60px;
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; gap: 48px; flex-wrap: wrap;
+}
+.press-lbl {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .4em; text-transform: uppercase; color: var(--muted); flex-shrink: 0;
+}
+.press-logos { display: flex; gap: 52px; align-items: center; flex-wrap: wrap; }
+.press-logo {
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: 18px; color: var(--muted); opacity: .38;
+  transition: opacity .3s, color .3s;
+}
+.press-logo:hover { opacity: 1; color: var(--terra); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CTA SECTION — dramatic full-height
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.cta-section {
+  min-height: 80vh; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--wine);
+}
+.cta-noise {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px, transparent 1px, transparent 4px);
+}
+.cta-glow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(184,98,58,.22) 0%, transparent 70%);
+}
+.cta-content { position: relative; text-align: center; padding: 0 60px; }
+.cta-overline {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .5em; text-transform: uppercase; color: var(--gold-l);
+  display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 32px;
+}
+.cta-overline::before, .cta-overline::after { content: ''; flex: 0 0 32px; height: 1px; background: var(--gold-l); }
+.cta-headline {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(60px, 9.5vw, 132px);
+  line-height: .95; letter-spacing: .01em; color: var(--ivory);
+  margin-bottom: 32px;
+}
+.cta-headline em { font-style: italic; color: var(--terra-l); display: block; }
+.cta-headline .sk { -webkit-text-stroke: 1.5px var(--ivory); color: transparent; display: block; }
+.cta-sub {
+  font-family: var(--sans); font-weight: 300; font-size: 15px;
+  line-height: 1.85; color: rgba(249,245,239,.6);
+  max-width: 480px; margin: 0 auto 52px;
+}
+.cta-btns { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.btn-gold { background: var(--gold); color: var(--ink); font-weight: 400; }
+.btn-gold:hover { background: var(--gold-l); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FOOTER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+footer { background: var(--ink); padding: 88px 60px 0; }
+.foot-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 64px;
+  padding-bottom: 64px; border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.foot-brand { }
+.foot-logo {
+  font-family: var(--serif); font-weight: 400; font-size: 32px;
+  letter-spacing: .45em; color: var(--ivory); text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.foot-logo em { color: var(--terra); font-style: normal; }
+.foot-tagline {
+  font-family: var(--sans); font-weight: 300; font-size: 13px;
+  color: rgba(249,245,239,.4); line-height: 1.85;
+  max-width: 260px; margin-bottom: 28px;
+}
+.foot-social { display: flex; gap: 12px; }
+.fs {
+  width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .1em; color: rgba(249,245,239,.4);
+  text-decoration: none; transition: all .3s;
+}
+.fs:hover { border-color: var(--terra); color: var(--terra); }
+.foot-col-title {
+  font-family: var(--sans); font-weight: 300; font-size: 10px;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: rgba(249,245,239,.28); margin-bottom: 24px;
+}
+.foot-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.foot-links a {
+  font-family: var(--sans); font-weight: 300; font-size: 13px;
+  color: rgba(249,245,239,.45); text-decoration: none; transition: color .3s;
+}
+.foot-links a:hover { color: var(--terra); }
+.foot-bottom {
+  padding: 24px 0; display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.foot-copy { font-family: var(--sans); font-weight: 300; font-size: 11px; color: rgba(249,245,239,.22); }
+
+.instagram-section {
+  padding: 100px 60px;
+  background: var(--warm);
+}
+.ig-inner { }
+.ig-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 48px;
+}
+.ig-follow-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--sans); font-weight: 300; font-size: 12px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--terra); text-decoration: none;
+  border-bottom: 1px solid var(--terra); padding-bottom: 3px;
+  transition: color .3s, border-color .3s;
+}
+.ig-follow-btn:hover { color: var(--ink); border-color: var(--ink); }
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 4px;
+}
+.ig-cell {
+  position: relative; overflow: hidden;
+  display: block; text-decoration: none;
+}
+.ig-cell-wide { grid-column: span 2; }
+.ig-bg {
+  position: absolute; inset: 0;
+  transition: transform .6s ease;
+}
+.ig-cell:hover .ig-bg { transform: scale(1.06); }
+.ig-overlay {
+  position: absolute; inset: 0;
+  background: rgba(28,20,16,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .3s;
+}
+.ig-cell:hover .ig-overlay { background: rgba(28,20,16,.42); }
+.ig-icon {
+  font-family: var(--sans); font-weight: 300; font-size: 13px;
+  letter-spacing: .1em; color: rgba(249,245,239,0);
+  transition: color .3s;
+}
+.ig-cell:hover .ig-icon { color: rgba(249,245,239,.9); }
+.ig-overlay-wide {
+  flex-direction: column; align-items: flex-start;
+  padding: 32px 36px; justify-content: flex-end;
+  background: linear-gradient(to top, rgba(28,20,16,.75), transparent) !important;
+}
+.ig-badge {
+  font-family: var(--sans); font-weight: 400; font-size: 10px;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold-l); margin-bottom: 8px;
+}
+.ig-caption {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: 22px; color: #fff; line-height: 1.2; margin-bottom: 12px;
+}
+.ig-cta-sm {
+  font-family: var(--sans); font-weight: 300; font-size: 12px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--gold-l);
+}
+.ig-footer {
+  margin-top: 28px; text-align: center;
+}
+.ig-view-all {
+  font-family: var(--sans); font-weight: 300; font-size: 12px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--terra); text-decoration: none;
+  transition: color .3s;
+}
+.ig-view-all:hover { color: var(--ink); }
+
+/* ── COLLECTION MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(28,20,16,.72);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0; visibility: hidden;
+  transition: opacity .4s ease, visibility .4s ease;
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+
+.modal {
+  background: var(--ivory); width: 100%; max-width: 880px;
+  max-height: 90vh; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative;
+  transform: translateY(24px) scale(.97);
+  transition: transform .45s cubic-bezier(.22,.68,0,1.2);
+  box-shadow: 0 32px 80px rgba(28,20,16,.35);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+/* Left — slider */
+.modal-slides { position: relative; overflow: hidden; min-height: 480px; }
+.modal-track {
+  display: flex; height: 100%;
+  transition: transform .6s cubic-bezier(.4,0,.2,1);
+}
+.modal-slide {
+  flex-shrink: 0; width: 100%; height: 100%;
+  min-height: 480px;
+  position: relative; display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+}
+.modal-slide-bg { position: absolute; inset: 0; transition: transform .6s ease; }
+.modal-slide:hover .modal-slide-bg { transform: scale(1.04); }
+.modal-gmt {
+  position: relative; z-index: 2;
+  width: 64%; margin-bottom: 0;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.25));
+  transition: transform .6s ease;
+}
+.modal-slide:hover .modal-gmt { transform: translateY(-8px); }
+/* slider arrows */
+.ms-arr {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 10; width: 40px; height: 40px;
+  background: rgba(249,245,239,.15); border: 1px solid rgba(249,245,239,.3);
+  color: rgba(249,245,239,.9); font-size: 16px; cursor: pointer !important;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s;
+}
+.ms-arr:hover { background: var(--terra); border-color: var(--terra); }
+.ms-prev { left: 14px; }
+.ms-next { right: 14px; }
+/* dots */
+.ms-dots {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 7px; z-index: 10;
+}
+.ms-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(249,245,239,.35); cursor: pointer !important;
+  transition: background .3s, transform .3s;
+}
+.ms-dot.on { background: var(--ivory); transform: scale(1.3); }
+
+/* Right — info panel */
+.modal-info {
+  padding: 44px 40px; display: flex; flex-direction: column;
+  justify-content: space-between; overflow-y: auto;
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px; z-index: 20;
+  width: 36px; height: 36px; background: rgba(28,20,16,.6);
+  border: none; color: rgba(249,245,239,.8); font-size: 18px;
+  cursor: pointer !important; display: flex; align-items: center; justify-content: center;
+  transition: background .25s;
+}
+.modal-close:hover { background: var(--terra); color: #fff; }
+.modal-cat {
+  font-family: var(--sans); font-weight: 200; font-size: 10px;
+  letter-spacing: .35em; text-transform: uppercase; color: var(--terra);
+  margin-bottom: 10px;
+}
+.modal-name {
+  font-family: var(--accent); font-weight: 400; font-style: italic;
+  font-size: clamp(28px,3vw,38px); color: var(--ink);
+  line-height: 1.1; margin-bottom: 8px;
+}
+.modal-price {
+  font-family: var(--serif); font-weight: 300; font-size: 22px;
+  color: var(--terra); margin-bottom: 20px;
+}
+.modal-desc {
+  font-family: var(--sans); font-weight: 300; font-size: 13px;
+  line-height: 1.8; color: var(--mid); margin-bottom: 28px;
+}
+/* style chips */
+.modal-styles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.ms-chip {
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .12em; padding: 6px 14px;
+  border: 1px solid var(--rule); color: var(--mid);
+  transition: all .25s; cursor: pointer !important;
+}
+.ms-chip:hover, .ms-chip.sel {
+  background: var(--terra); border-color: var(--terra); color: var(--ivory);
+}
+/* slide counter in info panel */
+.modal-counter {
+  font-family: var(--serif); font-weight: 300; font-style: italic;
+  font-size: 13px; color: var(--muted); margin-bottom: 20px;
+}
+/* CTA buttons */
+.modal-btns { display: flex; flex-direction: column; gap: 12px; }
+.modal-btn-wa {
+  padding: 15px 28px; background: var(--terra); color: var(--ivory);
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .25em; text-transform: uppercase; text-decoration: none;
+  text-align: center; display: block; transition: background .3s;
+  position: relative; overflow: hidden;
+}
+.modal-btn-wa::before { content:''; position:absolute; inset:0; background:var(--ink); transform:translateX(-101%); transition:transform .4s ease; }
+.modal-btn-wa:hover::before { transform:translateX(0); }
+.modal-btn-wa span { position: relative; z-index: 1; }
+.modal-btn-sec {
+  padding: 14px 28px; border: 1px solid var(--rule); color: var(--mid);
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .25em; text-transform: uppercase; text-decoration: none;
+  text-align: center; display: block; transition: all .3s;
+}
+.modal-btn-sec:hover { border-color: var(--terra); color: var(--terra); }
+
+@media(max-width:768px){
+  .modal { grid-template-columns: 1fr; max-height: 95vh; overflow-y: auto; }
+  .modal-slides { min-height: 300px; }
+  .modal-slide { min-height: 300px; }
+  .modal-info { padding: 28px 24px; }
+}
+/* Modal form layout */
+.modal-top { margin-bottom: 16px; }
+.modal-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+.mo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mo-label {
+  width: 100%; font-family: var(--sans); font-weight: 400; font-size: 10px;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 2px;
+}
+/* Qty stepper */
+.modal-qty {
+  display: flex; align-items: center; gap: 0;
+  border: 1px solid var(--rule);
+}
+.modal-qty-minus, .modal-qty-plus {
+  width: 34px; height: 34px; background: none; border: none;
+  font-size: 18px; color: var(--mid); cursor: pointer !important;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s; line-height: 1;
+}
+.modal-qty-minus:hover, .modal-qty-plus:hover { background: var(--terra); color: #fff; }
+.modal-qty-val {
+  width: 40px; text-align: center;
+  font-family: var(--serif); font-weight: 400; font-size: 16px; color: var(--ink);
+  border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+  line-height: 34px;
+}
+/* Slide label */
+.modal-slide-label {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  font-family: var(--sans); font-size: 10px; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(249,245,239,.6); z-index: 3;
+  white-space: nowrap;
+}
+
+/* Modal badge + header row */
+.modal-header-row {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 6px;
+}
+.modal-badge {
+  font-family: var(--sans); font-weight: 400; font-size: 9px;
+  letter-spacing: .25em; text-transform: uppercase;
+  background: var(--terra); color: var(--ivory);
+  padding: 4px 10px; display: none;
+}
+/* Read-only style tags (not clickable chips) */
+.ms-tag {
+  font-family: var(--sans); font-weight: 300; font-size: 11px;
+  letter-spacing: .1em; padding: 5px 12px;
+  background: var(--warm); border: 1px solid var(--rule);
+  color: var(--mid);
+}
+/* Swipe hint on modal left panel */
+.modal-swipe-hint {
+  position: absolute; bottom: 60px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--sans); font-size: 10px;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(249,245,239,.5); z-index: 4;
+  pointer-events: none; white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  nav { padding: 20px 32px; }
+  nav.solid { padding: 14px 32px; }
+  .nav-links { gap: 28px; }
+
+  /* Hero — stack vertically */
+  .hero { grid-template-columns: 1fr; height: auto; max-height: none; }
+  .hero-left { padding: 110px 40px 56px; }
+  .hero-right { height: 55vw; min-height: 360px; max-height: 480px; }
+  .hero-wordmark { font-size: clamp(48px, 8vw, 90px); }
+  .hero-season { font-size: 140px; }
+  .hs-counter { top: 16px; right: 24px; }
+  .hs-dots { bottom: 20px; right: 20px; }
+  .hs-info { padding: 36px 28px 24px; }
+  .hs-name { font-size: 26px; }
+
+  /* Products */
+  .products { padding: 72px 32px; }
+  .prod-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 300px 300px 300px; }
+  .pc:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+  .pc:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .pc:nth-child(3) { grid-column: 2; grid-row: 2; }
+  .pc:nth-child(4) { grid-column: 1 / span 2; grid-row: 3; }
+
+  /* Testimonials */
+  .testi { padding: 72px 32px; }
+  .testi-grid { grid-template-columns: 1fr; }
+
+  /* Instagram */
+  .insta-stories { padding: 72px 32px; }
+  .is-grid { grid-template-rows: 240px 240px; }
+
+  /* Craft + Materials */
+  .craft-materials { padding: 72px 32px; }
+  .cm-body { grid-template-columns: 1fr; }
+  .cm-divider { width: 100%; height: 1px; margin: 28px 0; }
+  .cm-process { padding-right: 0; }
+
+  /* Editorial */
+  .editorial-intro { grid-template-columns: 1fr; gap: 32px; padding: 72px 32px; }
+
+  /* Press / CTA / Footer */
+  .press { padding: 40px 32px; }
+  .cta-section { padding: 80px 32px; }
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 40px; padding: 64px 32px; }
+  .foot-bottom { flex-direction: column; text-align: center; gap: 8px; padding: 24px 32px; }
+  .cta-btns { flex-direction: column; align-items: center; gap: 14px; }
+  .wa-btn { bottom: 20px; right: 20px; }
+  .dk-btn { bottom: 20px; left: 20px; }
+}
+
+/* ================================================================
+   RESPONSIVE — MOBILE  (max-width: 768px)
+================================================================ */
+@media (max-width: 768px) {
+  /* Nav */
+  .nav-links, .nav-cta { display: none; }
+  .hbg { display: flex; }
+  nav { padding: 18px 20px; }
+
+  /* Hero */
+  .hero { grid-template-columns: 1fr; height: auto; max-height: none; }
+  .hero-left { padding: 90px 20px 44px; }
+  .hero-right { height: 72vw; min-height: 300px; max-height: 420px; }
+  .hero-wordmark { font-size: clamp(52px, 14vw, 80px); margin-bottom: 16px; }
+  .hero-season { display: none; }
+  .hero-sub { font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+  .hero-actions { margin-bottom: 28px; gap: 16px; }
+  .btn { padding: 13px 24px; font-size: 10px; }
+  .hero-stats { flex-direction: column; gap: 0; }
+  .hstat { border-right: none; border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  .hstat:last-child { border-bottom: none; }
+  .hstat-num { font-size: 32px; }
+  .hs-arrow { width: 36px; height: 36px; font-size: 14px; }
+  .hs-prev { left: 10px; }
+  .hs-next { right: 10px; }
+  .hs-info { padding: 28px 20px 20px; }
+  .hs-name { font-size: 22px; }
+  .hs-tag { font-size: 9px; letter-spacing: .2em; }
+  .hs-desc { font-size: 11px; }
+
+  /* Products */
+  .products { padding: 56px 20px; }
+  .prod-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
+  .prod-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 320px); gap: 3px; }
+  .pc:nth-child(1),
+  .pc:nth-child(2),
+  .pc:nth-child(3),
+  .pc:nth-child(4) { grid-column: 1; grid-row: auto; }
+  .pc-name { font-size: 20px; }
+  .pc-info { padding: 16px 18px 20px; }
+
+  /* Testimonials */
+  .testi { padding: 56px 20px; }
+  .testi-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 36px; }
+  .testi-grid { grid-template-columns: 1fr; background: none; gap: 2px; }
+  .tc-card { padding: 28px 20px; }
+  .tc-q { font-size: 64px; }
+
+  /* Instagram */
+  .insta-stories { padding: 56px 20px; }
+  .is-header { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
+  .is-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 170px 170px 170px; }
+  .is-caption-lg { font-size: 18px; }
+  .is-overlay-wide { padding: 20px; }
+
+  /* Craft + Materials */
+  .craft-materials { padding: 56px 20px; }
+
+  /* CTA */
+  .cta-section { padding: 64px 20px; min-height: auto; }
+  .cta-content { padding: 0 8px; width: 100%; box-sizing: border-box; }
+  .cta-headline { font-size: clamp(40px, 12vw, 64px); word-break: break-word; }
+  .cta-overline { font-size: 9px; letter-spacing: .3em; }
+  .cta-sub { font-size: 13px; margin-bottom: 36px; }
+  .cta-btns { gap: 12px; }
+
+  /* Footer */
+  .foot-top { grid-template-columns: 1fr; gap: 36px; padding: 48px 20px; }
+  .foot-bottom { flex-direction: column; text-align: center; gap: 8px; padding: 20px; }
+  .press { padding: 32px 20px; gap: 24px; }
+  .press-logos { gap: 28px; }
+
+  /* Editorial */
+  .editorial-intro { padding: 56px 20px; }
+  .ei-big { font-size: clamp(36px, 10vw, 52px); }
+  .ei-values { grid-template-columns: 1fr; gap: 24px; }
+
+  /* General utility */
+  .overline { font-size: 9px; letter-spacing: .3em; }
+  .overline::before { width: 20px; }
+  /* Prevent hero-left content from going under fixed nav */
+  .hero-left { overflow: hidden; }
+  /* Dark mode toggle and WA btn - keep away from edges */
+  .dk-btn { bottom: 16px; left: 16px; }
+  .wa-btn { bottom: 16px; right: 16px; }
+  /* Nav font smaller on mobile */
+  .hbg { display: flex; }
+  .heading { font-size: clamp(32px, 8vw, 48px); }
+  .body-text { font-size: 13px; }
+  section { overflow-x: hidden; }
+}
+
+/* ================================================================
+   RESPONSIVE — SMALL MOBILE (max-width: 420px)
+================================================================ */
+@media (max-width: 420px) {
+  .hero-left { padding: 80px 16px 36px; }
+  .hero-right { height: 80vw; }
+  .products { padding: 48px 16px; }
+  .prod-grid { grid-template-rows: repeat(4, 300px); }
+  .testi { padding: 48px 16px; }
+  .insta-stories { padding: 48px 16px; }
+  .is-grid { grid-template-rows: 150px 150px 150px; }
+  .cta-section { padding: 52px 16px; }
+  .foot-top { padding: 40px 16px; }
+}
+
+/* ── PHOTO REPLACEMENTS */
+/* Hero slider photos */
+.hs-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  z-index: 1;
+}
+/* Product card photos */
+.pc-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  transition: transform 0.7s ease;
+}
+.pc:hover .pc-photo { transform: scale(1.06); }
+/* Modal photos */
+.modal-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  z-index: 1;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── LOADER -->
+<div id="loader">
+  <div class="ld-name">Evara</div>
+  <div class="ld-bar"></div>
+  <div class="ld-tag">Desi Fashion Reimagined</div>
+</div>
+
+<!-- ── PROGRESS -->
+<div id="prog"></div>
+
+<!-- ── CURSOR -->
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- ── WHATSAPP BUTTON -->
+<a href="https://www.instagram.com/evara.clothing12" class="wa-btn" target="_blank" rel="noopener" title="Follow on Instagram">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+</a>
+
+<!-- ── DARK MODE TOGGLE -->
+<button class="dk-btn" id="dkBtn" aria-label="Toggle dark mode"></button>
+
+<!-- ── MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <span class="mob-sub">Navigation</span>
+  <a href="#products" class="ml">Shop</a>
+  <a href="#testi" class="ml">Reviews</a>
+  <a href="#instagram" class="ml">Instagram</a>
+  <a href="#contact" class="ml">Contact</a>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   NAV
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<nav id="nav">
+  <a href="#" class="nav-brand">Evar<em>a</em></a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#testi">Reviews</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Contact Us</a>
+    <button class="hbg" id="hbg" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<section class="hero">
+  <div class="hero-left">
+
+    <div class="overline reveal">Frocks · Tops · Co-ord Sets · Pan-India Delivery</div>
+
+    <!-- The headline: Cormorant Garamond italic is everything here -->
+    <h1 class="hero-wordmark reveal">
+      <em>Evar</em><span>a</span>
+      <span class="hero-season" aria-hidden="true">26</span>
+    </h1>
+
+    <p class="body-text hero-sub reveal d1">
+      Premium embroidered Frocks, Tops &amp; Co-ords — crafted for the modern Indian woman. Browse on Instagram &amp; DM to order.
+    </p>
+
+    <div class="hero-actions reveal d2">
+      <a href="#products" class="btn btn-fill"><span>View Collection</span></a>
+    </div>
+
+    <div class="hero-stats reveal d3">
+      <div class="hstat">
+        <span class="hstat-num">4+</span>
+        <span class="hstat-lbl">Categories</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">100%</span>
+        <span class="hstat-lbl">Handcrafted</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">∞</span>
+        <span class="hstat-lbl">Stories Told</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right" id="heroSlider">
+
+    <!-- Slide backgrounds -->
+    <div class="hs-track" id="hsTrack">
+
+      <!-- Slide 1 — Embroidered Kurtis -->
+      <div class="hs-slide">
+        <img src="images/hero-1.jpg" alt="Embroidered Kurtis" class="hs-photo">
+        <div class="hs-info">
+          <div class="hs-tag">Signature Collection</div>
+          <div class="hs-name">Embroidered Kurtis</div>
+          <div class="hs-desc">Traditional elegance, contemporary cuts</div>
+        </div>
+      </div>
+
+      <!-- Slide 2 — Embroidered Jeans -->
+      <div class="hs-slide">
+        <img src="images/hero-2.jpg" alt="Designer Frocks" class="hs-photo">
+        <div class="hs-info">
+          <div class="hs-tag">Denim Edit</div>
+          <div class="hs-name">Embroidered Jeans</div>
+          <div class="hs-desc">Modern denim meets artisan detailing</div>
+        </div>
+      </div>
+
+      <!-- Slide 3 — Designer Skirts -->
+      <div class="hs-slide">
+        <img src="images/hero-3.jpg" alt="Embroidered Tops" class="hs-photo">
+        <div class="hs-info">
+          <div class="hs-tag">Indo-Fusion</div>
+          <div class="hs-name">Designer Skirts</div>
+          <div class="hs-desc">A-line, high-waist &amp; flowy silhouettes</div>
+        </div>
+      </div>
+
+      <!-- Slide 4 — Designer Tank Tops -->
+      <div class="hs-slide">
+        <img src="images/hero-4.jpg" alt="Designer Tops" class="hs-photo">
+        <div class="hs-info">
+          <div class="hs-tag">Everyday Luxe</div>
+          <div class="hs-name">Designer Tank Tops</div>
+          <div class="hs-desc">Comfortable &amp; fashionably embroidered</div>
+        </div>
+      </div>
+
+      <!-- Slide 5 — Evening Grace -->
+      <div class="hs-slide">
+        <img src="images/hero-5.jpg" alt="Evening Grace" class="hs-photo">
+        <div class="hs-info">
+          <div class="hs-tag">Special Occasion</div>
+          <div class="hs-name">Evening Grace</div>
+          <div class="hs-desc">Luxe embroidery for your finest moments</div>
+        </div>
+      </div>
+
+    </div><!-- /.hs-track -->
+
+    <!-- Prev / Next arrows -->
+    <button class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous">&#8592;</button>
+    <button class="hs-arrow hs-next" id="hsNext" aria-label="Next">&#8594;</button>
+
+    <!-- Dot navigation -->
+    <div class="hs-dots" id="hsDots">
+      <span class="hs-dot active" data-idx="0"></span>
+      <span class="hs-dot" data-idx="1"></span>
+      <span class="hs-dot" data-idx="2"></span>
+      <span class="hs-dot" data-idx="3"></span>
+      <span class="hs-dot" data-idx="4"></span>
+    </div>
+
+    <!-- Slide counter -->
+    <div class="hs-counter" id="hsCounter">01 / 05</div>
+
+    <!-- Vertical label -->
+    <div class="hs-vert-label">Lookbook · SS 2026</div>
+
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Handcrafted Frocks<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Co-ord Sets<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Statement Tops<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Orders Available<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Traditional Embroidery<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Contemporary Silhouettes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Made in Hyderabad<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Handcrafted Frocks<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Co-ord Sets<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Statement Tops<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Orders Available<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Traditional Embroidery<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Contemporary Silhouettes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Made in Hyderabad<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="prod-header reveal">
+    <div>
+      <div class="overline">Frocks · Tops · Co-ord Sets · SS 2026</div>
+      <h2 class="heading">Our <em>Collection</em></h2>
+    </div>
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="arrow-link">Order on Instagram</a>
+  </div>
+  <div class="prod-grid">
+    <!-- Kurti — featured large -->
+    <div class="pc reveal d1" onclick="openModal('kurtis')" style="cursor:pointer">
+      <div class="pc-img">
+        <img src="images/kurti.jpg" alt="Embroidered Kurtis" class="pc-photo">
+        <span class="pc-pill">View Collection</span>
+      </div>
+      <div class="pc-info"><div class="pc-cat">Frocks</div><div class="pc-name">Bell Sleeve Maxi</div><div class="pc-desc">Drawstring neckline, eyelet lace &amp; cotton</div><div class="pc-price"><span class="pc-price-val">From Rs.1,599</span><span class="pc-wa">View on Instagram ↗</span></div></div>
+    </div>
+    <!-- Jeans -->
+    <div class="pc reveal d2" onclick="openModal('jeans')" style="cursor:pointer">
+      <div class="pc-img">
+        <img src="images/frock.jpg" alt="Designer Frocks" class="pc-photo">
+        <span class="pc-pill">View Collection</span>
+      </div>
+      <div class="pc-info"><div class="pc-cat">Frocks</div><div class="pc-name">Maroon Sweetheart</div><div class="pc-desc">Printed yoke, lace-up waist &amp; tassel ties</div><div class="pc-price"><span class="pc-price-val">From Rs.1,499</span><span class="pc-wa">View on Instagram ↗</span></div></div>
+    </div>
+    <!-- Skirt -->
+    <div class="pc reveal d3" onclick="openModal('skirts')" style="cursor:pointer">
+      <div class="pc-img">
+        <img src="images/top.jpg" alt="Embroidered Tops" class="pc-photo">
+        <span class="pc-pill">View Collection</span>
+      </div>
+      <div class="pc-info"><div class="pc-cat">Tops</div><div class="pc-name">Princess Cut Top</div><div class="pc-desc">Floral motifs, open-back tie-up design</div><div class="pc-price"><span class="pc-price-val">From Rs.999</span><span class="pc-wa">View on Instagram ↗</span></div></div>
+    </div>
+    <!-- Tank Top -->
+    <div class="pc reveal d4" onclick="openModal('tanks')" style="cursor:pointer">
+      <div class="pc-img">
+        <img src="images/designer-top.jpg" alt="Designer Tops" class="pc-photo">
+        <span class="pc-pill">View Collection</span>
+      </div>
+      <div class="pc-info"><div class="pc-cat">Co-ord Set</div><div class="pc-name">Ruffled Co-ord Set</div><div class="pc-desc">Off-shoulder top &amp; wide-leg pants</div><div class="pc-price"><span class="pc-price-val">From Rs.2,199</span><span class="pc-wa">View on Instagram ↗</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testi reveal" id="testi">
+  <div class="testi-header">
+    <div>
+      <div class="overline" style="color:var(--gold-l)"><span style="width:30px;height:1px;background:var(--gold-l);display:inline-block;vertical-align:middle;margin-right:14px"></span>Reviews</div>
+      <h2 class="heading" style="color:var(--ivory)">Real Women, <em>Real Love</em></h2>
+    </div>
+    <span class="body-text" style="color:var(--muted);font-size:12px;letter-spacing:.15em;text-transform:uppercase">4.9 / 5 · 200+ Reviews</span>
+  </div>
+  <div class="testi-grid">
+    <div class="tc-card reveal d1"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-text">The embroidery on my kurti is absolutely breathtaking. I wore it to my cousin's wedding and got compliments all evening. EVARA truly understands what modern Indian women want.</p><div class="tc-author"><div class="tc-av av-a">P</div><div><span class="tc-name">Priya Reddy</span><span class="tc-loc">Hyderabad</span></div></div></div>
+    <div class="tc-card reveal d2"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-text">I ordered the embroidered jeans and they're unlike anything I've seen in stores. The detailing is so intricate — people thought they were designer. EVARA is my new go-to brand!</p><div class="tc-author"><div class="tc-av av-b">S</div><div><span class="tc-name">Sneha Kulkarni</span><span class="tc-loc">Pune</span></div></div></div>
+    <div class="tc-card reveal d3"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-text">Finally a brand that does Indo-western right. The skirt drapes beautifully and the fabric is premium. Comfortable all day, elegant enough for evenings. Totally obsessed.</p><div class="tc-author"><div class="tc-av av-c">A</div><div><span class="tc-name">Ananya Sharma</span><span class="tc-loc">Bengaluru</span></div></div></div>
+  </div>
+</section>
+
+
+<!-- INSTAGRAM / STYLE STORIES -->
+<section class="insta-stories reveal" id="instagram">
+  <div class="is-header">
+    <div>
+      <div class="overline">Style Stories</div>
+      <h2 class="heading">Shop the <em>Look</em></h2>
+    </div>
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="ig-follow-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @evara.clothing12
+    </a>
+  </div>
+
+  <!-- Instagram-style grid -->
+  <div class="is-grid">
+
+    <!-- Post 1 — Festive Edit (tall, spans 2 rows) -->
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" class="is-post">
+      <div class="is-bg" style="background:linear-gradient(155deg,#F0D0C0,#C4704A,#6B2737)"></div>
+      <svg class="is-sil" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg"><path d="M38,40 C38,40 52,30 62,28 L70,40 L78,28 C88,30 102,40 102,40 L110,215 L30,215 Z" fill="rgba(249,245,239,0.3)"/><path d="M38,40 C26,45 14,58 12,78 L32,80 Z" fill="rgba(249,245,239,0.3)"/><path d="M102,40 C114,45 126,58 128,78 L108,80 Z" fill="rgba(249,245,239,0.3)"/><path d="M32,185 Q70,172 108,185" fill="none" stroke="rgba(184,148,58,0.7)" stroke-width="2"/></svg>
+      <div class="is-overlay">
+        <span class="is-tag">Frocks · Boho Chic</span>
+        <span class="is-caption">Bell Sleeve Maxi</span>
+        <span class="is-action">View on Instagram ↗</span>
+      </div>
+    </a>
+
+    <!-- Post 2 — Denim Reimagined -->
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" class="is-post">
+      <div class="is-bg" style="background:linear-gradient(155deg,#D0E0F0,#7090B0,#204060)"></div>
+      <svg class="is-sil" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg"><path d="M38,22 L102,22 L112,215 L28,215 Z" fill="rgba(249,245,239,0.3)"/><rect x="34" y="14" width="72" height="14" rx="3" fill="rgba(40,60,100,0.5)"/><path d="M42,60 Q70,50 98,60" fill="none" stroke="rgba(184,148,58,0.6)" stroke-width="1.5"/></svg>
+      <div class="is-overlay">
+        <span class="is-tag">Frocks · Elegant</span>
+        <span class="is-caption">Gathered Drawstring</span>
+        <span class="is-action">Order ↗</span>
+      </div>
+    </a>
+
+    <!-- Post 3 — Flowy Afternoons -->
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" class="is-post">
+      <div class="is-bg" style="background:linear-gradient(155deg,#F0EAD0,#C9A84C,#7A6020)"></div>
+      <svg class="is-sil" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg"><path d="M45,18 L95,18 L118,210 L22,210 Z" fill="rgba(249,245,239,0.3)"/><path d="M24,185 Q70,170 116,185" fill="none" stroke="rgba(184,98,58,0.6)" stroke-width="2"/></svg>
+      <div class="is-overlay">
+        <span class="is-tag">Festive · Maroon</span>
+        <span class="is-caption">Sweetheart Dress</span>
+        <span class="is-action">Order ↗</span>
+      </div>
+    </a>
+
+    <!-- Post 4 — Summer Tops -->
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" class="is-post">
+      <div class="is-bg" style="background:linear-gradient(155deg,#D0E8D0,#7A9A6A,#304830)"></div>
+      <svg class="is-sil" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg"><path d="M44,22 C44,22 55,14 70,14 C85,14 96,22 96,22 L104,165 L36,165 Z" fill="rgba(249,245,239,0.3)"/><path d="M44,22 C32,26 20,38 18,58 L38,60 Z" fill="rgba(249,245,239,0.3)"/><path d="M96,22 C108,26 120,38 122,58 L102,60 Z" fill="rgba(249,245,239,0.3)"/></svg>
+      <div class="is-overlay">
+        <span class="is-tag">Tops · Princess Cut</span>
+        <span class="is-caption">Tie-Up Back Top</span>
+        <span class="is-action">Order ↗</span>
+      </div>
+    </a>
+
+    <!-- Post 5 — Evening Grace -->
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" class="is-post">
+      <div class="is-bg" style="background:linear-gradient(155deg,#E8D0E0,#B080A0,#5A2040)"></div>
+      <svg class="is-sil" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg"><path d="M34,40 C34,40 50,28 62,26 L70,40 L78,26 C90,28 106,40 106,40 L116,210 L24,210 Z" fill="rgba(249,245,239,0.25)"/></svg>
+      <div class="is-overlay">
+        <span class="is-tag">Co-ord · Special Occasion</span>
+        <span class="is-caption">Ruffled Co-ord Set</span>
+        <span class="is-action">Order ↗</span>
+      </div>
+    </a>
+
+    <!-- Post 6 — Heritage Craft (wide, spans 2 cols) -->
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" class="is-post">
+      <div class="is-bg" style="background:linear-gradient(145deg,#F0E0D0,#C08060,#5A3020)"></div>
+      <svg class="is-sil" viewBox="0 0 140 220" xmlns="http://www.w3.org/2000/svg"><path d="M36,36 C36,36 52,26 62,24 L70,36 L78,24 C88,26 104,36 104,36 L112,210 L28,210 Z" fill="rgba(249,245,239,0.3)"/></svg>
+      <div class="is-overlay">
+        <span class="is-tag">Traditional · Embroidery</span>
+        <span class="is-caption">Heritage Craft</span>
+        <span class="is-action">View on Instagram ↗</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="is-footer">
+    <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="is-view-all">
+      Follow @evara.clothing12 for daily inspiration →
+    </a>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section reveal" id="contact">
+  <div class="cta-noise"></div>
+  <div class="cta-glow"></div>
+  <div class="cta-content">
+    <div class="cta-overline">Ready to Wear Something Beautiful</div>
+    <h2 class="cta-headline">
+      <span class="sk">Shop</span>
+      <em>Evara</em>
+    </h2>
+    <p class="cta-sub">Browse our Frocks, Tops &amp; Co-ords on Instagram. DM us to place your order — pan-India delivery, custom sizing &amp; COD available.</p>
+    <div class="cta-btns">
+      <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="btn btn-gold">Order on Instagram</a>
+      <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="btn btn-outline" style="color:rgba(249,245,239,.7);border-color:rgba(249,245,239,.3)">Follow on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand">
+      <div class="foot-logo">Evar<em>a</em></div>
+      <p class="foot-tagline">Premium Frocks, Tops &amp; Co-ords — embroidered with love. Browse &amp; order through our Instagram. Delivered all over India. 📦</p>
+      <div class="foot-social">
+        <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="fs">ig</a>
+        <a href="https://wa.me/919704476579" target="_blank" rel="noopener" class="fs">wa</a>
+        <a href="#" class="fs">fb</a>
+        <a href="#" class="fs">yt</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col-title">Shop</div>
+      <ul class="foot-links">
+        <li><a href="https://www.instagram.com/evara.clothing12" target="_blank">Kurtis — from ₹1,299</a></li>
+        <li><a href="https://www.instagram.com/evara.clothing12" target="_blank">Frocks — from ₹1,499</a></li>
+        <li><a href="https://www.instagram.com/evara.clothing12" target="_blank">Tops — from ₹899</a></li>
+        <li><a href="https://www.instagram.com/evara.clothing12" target="_blank">Custom Orders</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Contact Us</div>
+      <ul class="foot-links">
+        <li><a href="https://wa.me/919704476579?text=Hi%20EVARA!" target="_blank" rel="noopener">📱 +91 97044 76579</a></li>
+        <li><a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener">📸 @evara.clothing12</a></li>
+        <li><a href="/cdn-cgi/l/email-protection#cfa7aaa3a3a08faab9aebdaeaca3a0bba7a6a1a8e1aca0a2">✉️ <span class="__cf_email__" data-cfemail="731b161f1f1c331605120112101f1c071b1a1d145d101c1e">[email&#160;protected]</span></a></li>
+        <li><a href="#">🚚 Delivered All Over India</a></li>
+        <li><a href="#">📍 Based in Hyderabad</a></li>
+        <li><a href="#">🕐 Mon–Sat, 10am – 7pm</a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2026 EVARA Clothing. Frocks · Tops · Co-ords. Delivered all over India. Made with love in Hyderabad.</span>
+    <span class="foot-copy">Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// -- LOADER
+const loader = document.getElementById('loader');
+let done = false;
+function hideLoader() {
+  if (done) return; done = true;
+  if (loader) setTimeout(() => loader.classList.add('out'), 200);
+}
+window.addEventListener('load', hideLoader);
+setTimeout(hideLoader, 2800);
+
+// -- CURSOR
+const cur = document.getElementById('cur'), curR = document.getElementById('curR');
+// Only run custom cursor on devices with a real mouse (not touch screens)
+if (cur && curR && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
+  document.addEventListener('mouseleave', () => { cur.style.opacity='0'; curR.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { cur.style.opacity='1'; curR.style.opacity='.45'; });
+  (function loop() { rx += (mx-rx)*.11; ry += (my-ry)*.11; curR.style.left = rx+'px'; curR.style.top = ry+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a, button, .pc, .lb-item, .tc-card, .fc').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.transform='translate(-50%,-50%) scale(2.2)'; cur.style.background='var(--gold)'; curR.style.transform='translate(-50%,-50%) scale(1.5)'; curR.style.opacity='.15'; });
+    el.addEventListener('mouseleave', () => { cur.style.transform='translate(-50%,-50%) scale(1)'; cur.style.background='var(--terra)'; curR.style.transform='translate(-50%,-50%) scale(1)'; curR.style.opacity='.45'; });
+  });
+}
+
+// -- PROGRESS
+const prog = document.getElementById('prog');
+if (prog) {
+  window.addEventListener('scroll', () => {
+    prog.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+  }, { passive: true });
+}
+
+// -- NAV
+const nav = document.getElementById('nav');
+let lastY = 0;
+if (nav) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('solid', y > 60);
+    if (y > lastY && y > 180) nav.classList.add('hide');
+    else nav.classList.remove('hide');
+    lastY = y;
+  }, { passive: true });
+}
+
+// -- SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const h = this.getAttribute('href');
+    if (h === '#') return;
+    const t = document.querySelector(h);
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16, behavior: 'smooth' }); }
+  });
+});
+
+// -- SCROLL REVEAL
+document.querySelectorAll('.reveal').forEach(el => {
+  new IntersectionObserver(en => {
+    en.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.06 }).observe(el);
+});
+
+// -- HAMBURGER
+const hbg = document.getElementById('hbg'), mob = document.getElementById('mobMenu');
+if (hbg && mob) {
+  hbg.addEventListener('click', () => {
+    hbg.classList.toggle('open'); mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.ml').forEach(l => l.addEventListener('click', () => {
+    hbg.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow = '';
+  }));
+}
+
+// -- DARK MODE
+const dkBtn = document.getElementById('dkBtn');
+if (localStorage.getItem('evara-dark') === '1') document.body.classList.add('dark');
+if (dkBtn) {
+  dkBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('evara-dark', document.body.classList.contains('dark') ? '1' : '0');
+  });
+}
+
+// -- 3D CARD TILT
+document.querySelectorAll('.pc, .fc, .tc-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const rx2 = -((e.clientY - r.top) / r.height - 0.5) * 10;
+    const ry2 =  ((e.clientX - r.left) / r.width - 0.5) * 10;
+    card.style.transform = `perspective(1000px) rotateX(${rx2}deg) rotateY(${ry2}deg) scale(1.012)`;
+    card.style.transition = 'transform 0.08s ease';
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; card.style.transition = 'transform 0.6s ease'; });
+});
+
+// -- BUTTON RIPPLE
+const rS = document.createElement('style');
+rS.textContent = '@keyframes rpl{to{transform:scale(4);opacity:0}}';
+document.head.appendChild(rS);
+document.querySelectorAll('.btn, .nav-cta').forEach(b => {
+  b.style.position = 'relative'; b.style.overflow = 'hidden';
+  b.addEventListener('click', e => {
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+    const sp = document.createElement('span');
+    Object.assign(sp.style, {
+      position:'absolute', width:s+'px', height:s+'px',
+      left:(e.clientX-r.left-s/2)+'px', top:(e.clientY-r.top-s/2)+'px',
+      background:'rgba(255,255,255,0.2)', borderRadius:'50%',
+      transform:'scale(0)', animation:'rpl .7s linear', pointerEvents:'none'
+    });
+    b.appendChild(sp); setTimeout(() => sp.remove(), 750);
+  });
+});
+
+// -- MAGNETIC BUTTONS
+document.querySelectorAll('.btn-fill, .btn-gold').forEach(b => {
+  b.addEventListener('mousemove', e => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.16}px)`;
+  });
+  b.addEventListener('mouseleave', () => { b.style.transform = ''; b.style.transition = 'transform 0.6s ease'; });
+  b.addEventListener('mouseenter', () => { b.style.transition = 'transform 0.12s ease'; });
+});
+
+// -- LOOKBOOK DRAG SCROLL
+const strip = document.getElementById('lbStrip');
+if (strip) {
+  let isDown = false, startX, scrollLeft;
+  strip.addEventListener('mousedown', e => { isDown = true; strip.classList.add('drag'); startX = e.pageX - strip.offsetLeft; scrollLeft = strip.scrollLeft; });
+  strip.addEventListener('mouseleave', () => { isDown = false; strip.classList.remove('drag'); });
+  strip.addEventListener('mouseup', () => { isDown = false; strip.classList.remove('drag'); });
+  strip.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); strip.scrollLeft = scrollLeft - (e.pageX - strip.offsetLeft - startX) * 1.5; });
+}
+
+
+// -- ACTIVE NAV LINK HIGHLIGHT
+document.querySelectorAll('section[id]').forEach(section => {
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.nav-links a').forEach(a => {
+          a.classList.toggle('act', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.35 }).observe(section);
+});
+
+// -- CAT TABS (product filter)
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('on'));
+    tab.classList.add('on');
+  });
+});
+
+// -- COUNTER ANIMATION on hero stats
+const statNums = document.querySelectorAll('.hstat-num[data-count]');
+new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseFloat(el.getAttribute('data-count'));
+    const suffix = el.textContent.replace(/[\d.]/g, '');
+    let current = 0;
+    const step = target / 50;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = (Number.isInteger(target) ? Math.round(current) : current.toFixed(1)) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 28);
+    entry.target.removeAttribute('data-count');
+  });
+}, { threshold: 0.5 }).observe;
+statNums.forEach(el => {
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const target = parseFloat(entry.target.getAttribute('data-count'));
+      if (!target) return;
+      const suffix = '+';
+      let current = 0;
+      const step = target / 50;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        entry.target.textContent = Math.round(current) + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 28);
+      entry.target.removeAttribute('data-count');
+    });
+  }, { threshold: 0.5 }).observe(el);
+});
+
+// -- PARALLAX on hero season number
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroSeason = document.querySelector('.hero-season');
+  if (heroSeason) heroSeason.style.transform = `translateY(${scrollY * 0.08}px)`;
+}, { passive: true });
+
+// -- HOVER TILT on lookbook items
+document.querySelectorAll('.lb-item').forEach(item => {
+  item.addEventListener('mousemove', e => {
+    const r = item.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 8;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 8;
+    item.style.transform = `perspective(600px) rotateY(${x}deg) rotateX(${-y}deg) scale(1.02)`;
+    item.style.transition = 'transform 0.08s ease';
+  });
+  item.addEventListener('mouseleave', () => {
+    item.style.transform = '';
+    item.style.transition = 'transform 0.55s ease';
+  });
+});
+
+// -- CRAFT STEP hover accent line
+document.querySelectorAll('.cs').forEach((step, i) => {
+  const num = step.querySelector('.cs-num');
+  step.addEventListener('mouseenter', () => {
+    if (num) { num.style.color = 'var(--terra)'; num.style.transition = 'color 0.3s'; }
+  });
+  step.addEventListener('mouseleave', () => {
+    if (num) { num.style.color = 'var(--parchment)'; }
+  });
+});
+
+// -- PRESS LOGO stagger reveal
+document.querySelectorAll('.press-logo').forEach((logo, i) => {
+  logo.style.transitionDelay = `${i * 0.08}s`;
+});
+
+// -- Fab card subtle lift on hover
+document.querySelectorAll('.fab-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'translateY(-4px)';
+    card.style.transition = 'transform 0.35s ease';
+    card.style.boxShadow = '0 12px 40px rgba(28,20,16,0.12)';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.boxShadow = '';
+  });
+});
+
+// -- HERO LOOKBOOK SLIDER - full panel
+(function() {
+  const track   = document.getElementById('hsTrack');
+  const counter = document.getElementById('hsCounter');
+  const prevBtn = document.getElementById('hsPrev');
+  const nextBtn = document.getElementById('hsNext');
+  const slider  = document.getElementById('heroSlider');
+
+  // Exit safely if any required element is missing
+  if (!track || !counter || !prevBtn || !nextBtn || !slider) return;
+
+  const dots    = document.querySelectorAll('.hs-dot');
+  const slides  = document.querySelectorAll('.hs-slide');
+  const total   = slides.length;
+  let cur       = 0;
+  let timer     = null;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function goTo(idx) {
+    cur = (idx + total) % total;
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+    counter.textContent = `${pad(cur + 1)} / ${pad(total)}`;
+  }
+
+  function startAuto() { timer = setInterval(() => goTo(cur + 1), 4000); }
+  function stopAuto()  { clearInterval(timer); }
+
+  prevBtn.addEventListener('click', () => { stopAuto(); goTo(cur - 1); startAuto(); });
+  nextBtn.addEventListener('click', () => { stopAuto(); goTo(cur + 1); startAuto(); });
+  dots.forEach(d => d.addEventListener('click', () => { stopAuto(); goTo(+d.dataset.idx); startAuto(); }));
+
+  slider.addEventListener('mouseenter', stopAuto);
+  slider.addEventListener('mouseleave', startAuto);
+
+  // Touch / swipe
+  let tx = 0;
+  slider.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) { stopAuto(); goTo(dx < 0 ? cur + 1 : cur - 1); startAuto(); }
+  }, { passive: true });
+
+  // Keyboard left/right when focused inside slider
+  slider.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { stopAuto(); goTo(cur - 1); startAuto(); }
+    if (e.key === 'ArrowRight') { stopAuto(); goTo(cur + 1); startAuto(); }
+  });
+
+  startAuto();
+})();
+
+// -- Testimonial card tilt
+document.querySelectorAll('.tc-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 7;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 7;
+    card.style.transform = `perspective(700px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-3px)`;
+    card.style.transition = 'transform 0.08s ease';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform 0.55s ease';
+  });
+});
+// -- Touch swipe for lookbook strip
+if (strip) {
+  let touchStartX = 0, touchScrollLeft = 0;
+  strip.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].pageX;
+    touchScrollLeft = strip.scrollLeft;
+  }, { passive: true });
+  strip.addEventListener('touchmove', e => {
+    strip.scrollLeft = touchScrollLeft - (e.touches[0].pageX - touchStartX);
+  }, { passive: true });
+}
+
+// -- ACTIVE NAV LINK HIGHLIGHT
+document.querySelectorAll('section[id]').forEach(section => {
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.nav-links a').forEach(a => {
+          a.classList.toggle('act', a.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.3 }).observe(section);
+});
+
+// -- COUNTER ANIMATION on hero stats
+document.querySelectorAll('.hstat-num[data-c]').forEach(el => {
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const target = parseFloat(entry.target.getAttribute('data-c'));
+      if (!target) return;
+      let current = 0;
+      const timer = setInterval(() => {
+        current = Math.min(current + target / 50, target);
+        entry.target.textContent = Math.round(current) + '+';
+        if (current >= target) clearInterval(timer);
+      }, 28);
+      entry.target.removeAttribute('data-c');
+    });
+  }, { threshold: 0.5 }).observe(el);
+});
+
+// -- CAT TABS (visual only - no filtering in static site)
+document.querySelectorAll('.cat-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('on'));
+    tab.classList.add('on');
+  });
+});
+
+// -- CRAFT STEP number accent on hover
+document.querySelectorAll('.cs').forEach(step => {
+  const num = step.querySelector('.cs-num');
+  if (!num) return;
+  step.addEventListener('mouseenter', () => { num.style.color = 'var(--terra)'; });
+  step.addEventListener('mouseleave', () => { num.style.color = ''; });
+});
+
+// -- FAB CARD lift on hover
+document.querySelectorAll('.fab-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'translateY(-4px)';
+    card.style.transition = 'transform 0.35s ease';
+    card.style.boxShadow = '0 12px 40px rgba(28,20,16,0.12)';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.boxShadow = '';
+  });
+});
+
+// -- PARALLAX on hero season number
+window.addEventListener('scroll', () => {
+  const heroSeason = document.querySelector('.hero-season');
+  if (heroSeason) heroSeason.style.transform = `translateY(${window.scrollY * 0.08}px)`;
+}, { passive: true });
+
+// -- COLLECTION MODAL -------------------------------------
+const MODAL_DATA = {
+  kurtis: {
+    cat: 'Frocks Collection',
+    items: [
+      {
+        name: 'Bell Sleeve Maxi Frock',
+        price: 'Rs. 1,799',
+        badge: 'Bestseller',
+        desc: 'Flowy white maxi with drawstring neckline, button-down front and voluminous bell sleeves. Eyelet lace and soft cotton blend. Perfect styled with jeans for a boho-chic look.',
+        tags: ['Maxi', 'Bell Sleeves', 'Eyelet Lace', 'Boho'],
+        bg: 'linear-gradient(155deg,#F5F0E8,#D4C8B0,#8C7860)',
+        gmt: 'frock-bell-sleeve',
+        wa: 'I want to order the Bell Sleeve Maxi Frock. Please share details.'
+      },
+      {
+        name: 'Gathered Drawstring Maxi',
+        price: 'Rs. 1,599',
+        badge: 'New Arrival',
+        desc: 'Chic white maxi with gathered drawstring neckline, button-down front and soft flowing silhouette. Subtle pleats for an elegant, effortless look.',
+        tags: ['Maxi', 'Drawstring', 'Pleats', 'Elegant'],
+        bg: 'linear-gradient(155deg,#F8F4EE,#E0D4C0,#A09080)',
+        gmt: 'frock-gathered',
+        wa: 'I want to order the Gathered Drawstring Maxi. Please share details.'
+      },
+      {
+        name: 'Maroon Sweetheart Dress',
+        price: 'Rs. 1,499',
+        badge: 'Festival Pick',
+        desc: 'Elegant maroon dress with sweetheart neckline, printed yoke and three-quarter sleeves. Lace-up waist with tassel ties for a flattering, stylish fit.',
+        tags: ['Sweetheart Neck', 'Printed Yoke', 'Lace-up', 'Festive'],
+        bg: 'linear-gradient(155deg,#6B1020,#8B2030,#C04050)',
+        gmt: 'frock-maroon',
+        wa: 'I want to order the Maroon Sweetheart Dress. Please share details.'
+      },
+      {
+        name: 'Gingham Handkerchief Dress',
+        price: 'Rs. 1,699',
+        badge: 'Statement Piece',
+        desc: 'Charming gingham dress with fitted bodice, puff sleeves and embroidered collar. Lace-up back with flowy handkerchief hem. Vintage elegance meets modern playfulness.',
+        tags: ['Gingham', 'Puff Sleeves', 'Embroidered', 'Vintage'],
+        bg: 'linear-gradient(155deg,#C84040,#A03030,#601818)',
+        gmt: 'frock-gingham',
+        wa: 'I want to order the Gingham Handkerchief Dress. Please share details.'
+      }
+    ]
+  },
+  jeans: {
+    cat: 'Tops Collection',
+    items: [
+      {
+        name: 'Princess Cut Tie-Up Top',
+        price: 'Rs. 999',
+        badge: 'Trending',
+        desc: 'Sleeveless blouse with flattering princess-cut front and delicate floral motifs. Open-back design with adjustable tie-up panels. Comfort meets contemporary charm.',
+        tags: ['Princess Cut', 'Tie-Up Back', 'Floral', 'Contemporary'],
+        bg: 'linear-gradient(155deg,#F0EAD8,#C8B898,#806848)',
+        gmt: 'top-princess-cut',
+        wa: 'I want to order the Princess Cut Tie-Up Top. Please share details.'
+      },
+      {
+        name: 'Ruffle Mini Dress',
+        price: 'Rs. 1,299',
+        badge: 'Bestseller',
+        desc: 'Breezy feminine mini dress with loose flowy silhouette and gathered hem. Voluminous balloon sleeves with tie-up cuff details. Perfect blend of comfort and elegance for daywear.',
+        tags: ['Mini', 'Balloon Sleeves', 'Ruffle Hem', 'Casual Chic'],
+        bg: 'linear-gradient(155deg,#8B3020,#A84030,#C05040)',
+        gmt: 'top-ruffle-mini',
+        wa: 'I want to order the Ruffle Mini Dress. Please share details.'
+      }
+    ]
+  },
+  skirts: {
+    cat: 'Co-ord Sets',
+    items: [
+      {
+        name: 'Ruffled Co-ord Set',
+        price: 'Rs. 2,199',
+        badge: 'New Arrival',
+        desc: 'Stylish co-ord set with ruffled off-shoulder top paired with high-waisted wide-leg pants. Soft gathers, tie-up details and a flowy silhouette - perfect for casual outings or special occasions.',
+        tags: ['Co-ord', 'Off-Shoulder', 'Wide-Leg', 'Special Occasion'],
+        bg: 'linear-gradient(155deg,#C87030,#A05020,#703010)',
+        gmt: 'coord-ruffled',
+        wa: 'I want to order the Ruffled Co-ord Set. Please share details.'
+      }
+    ]
+  },
+  tanks: {
+    cat: 'Kurtis Collection',
+    items: [
+      {
+        name: 'Embroidered Bell Sleeve Kurti',
+        price: 'Rs. 1,299',
+        badge: 'Handcrafted',
+        desc: 'Traditional kurti with contemporary embroidery detailing. Available in multiple colours and fabrics. Custom sizing welcome. Suitable for daily wear and festive occasions.',
+        tags: ['Kurti', 'Embroidered', 'Handcrafted', 'Custom Size'],
+        bg: 'linear-gradient(155deg,#F0D8C0,#C4704A,#5C2230)',
+        gmt: 'kurti-embroidered',
+        wa: 'I want to order an Embroidered Kurti. Please share designs and details.'
+      }
+    ]
+  }
+};
+
+
+// Photo helper for modal slides
+function getSlidePhoto(gmt, name) {
+  var parts = ['<img src="images/modal/', gmt, '.jpg" alt="', name, '" class="modal-photo">'];
+  return parts.join('');
+}
+
+
+let modalCur = 0, modalKey = '', modalTotal = 0;
+let selectedSize = '', selectedQty = 1;
+
+function buildWAMessage(item) {
+  var size = selectedSize || 'Please confirm';
+  var msg  = 'Hi EVARA! I want to order:' + '\n\n'
+    + 'Item     : ' + item.name  + '\n'
+    + 'Price    : ' + item.price + '\n'
+    + 'Size     : ' + size       + '\n'
+    + 'Quantity : ' + selectedQty + '\n\n'
+    + 'Please share availability and delivery details. Thank you!';
+  return encodeURIComponent(msg);
+}
+
+function updateCard(idx) {
+  var d    = MODAL_DATA[modalKey];
+  var item = d.items[idx];
+  var overlay = document.getElementById('collectionModal');
+
+  // Update right panel info - all details change per card
+  overlay.querySelector('.modal-cat').textContent   = d.cat;
+  overlay.querySelector('.modal-name').textContent  = item.name;
+  overlay.querySelector('.modal-price').textContent = item.price;
+  overlay.querySelector('.modal-counter').textContent = (idx + 1) + ' / ' + modalTotal;
+  overlay.querySelector('.modal-desc').textContent  = item.desc;
+
+  // Badge
+  var badge = overlay.querySelector('.modal-badge');
+  if (badge) { badge.textContent = item.badge; badge.style.display = item.badge ? 'inline-block' : 'none'; }
+
+  // Tags (replace style chips with read-only tags)
+  var stylesEl = overlay.querySelector('.modal-styles');
+  stylesEl.innerHTML = '<div class="mo-label">Style</div>' +
+    item.tags.map(function(t) { return '<span class="ms-tag">' + t + '</span>'; }).join('');
+
+  // Reset size + qty
+  selectedSize = '';
+  selectedQty  = 1;
+  var qtyVal = overlay.querySelector('.modal-qty-val');
+  if (qtyVal) qtyVal.textContent = '1';
+  overlay.querySelectorAll('.ms-chip[data-type="size"]').forEach(function(c) {
+    c.classList.remove('sel');
+  });
+
+  // Update WA button
+  overlay.querySelector('.modal-btn-wa').href = 'https://www.instagram.com/evara.clothing12';
+
+  // Size chips re-wire
+  overlay.querySelectorAll('.ms-chip[data-type="size"]').forEach(function(chip) {
+    chip.onclick = function() {
+      overlay.querySelectorAll('.ms-chip[data-type="size"]').forEach(function(c) { c.classList.remove('sel'); });
+      chip.classList.add('sel');
+      selectedSize = chip.dataset.val;
+      overlay.querySelector('.modal-btn-wa').href = 'https://www.instagram.com/evara.clothing12';
+    };
+  });
+}
+
+function openModal(key) {
+  var d = MODAL_DATA[key];
+  if (!d) return;
+  modalKey   = key;
+  modalCur   = 0;
+  modalTotal = d.items.length;
+  selectedSize = '';
+  selectedQty  = 1;
+
+  var overlay = document.getElementById('collectionModal');
+
+  // Build slides - each slide = one product card (left visual panel)
+  overlay.querySelector('.modal-track').innerHTML = d.items.map(function(item) {
+    return '<div class="modal-slide">'
+      + '<div class="modal-slide-bg" style="background:' + item.bg + '"></div>'
+      + getSlidePhoto(item.gmt, item.name)
+      + '</div>';
+  }).join('');
+
+  // Dots
+  var dotsEl = overlay.querySelector('.ms-dots');
+  dotsEl.innerHTML = d.items.map(function(_, i) {
+    return '<span class="ms-dot ' + (i === 0 ? 'on' : '') + '" data-idx="' + i + '"></span>';
+  }).join('');
+  dotsEl.querySelectorAll('.ms-dot').forEach(function(dot) {
+    dot.addEventListener('click', function() { modalGoTo(+dot.dataset.idx); });
+  });
+
+  // Size chips (static in HTML, re-wired per card)
+  var sizesEl = overlay.querySelector('.modal-sizes');
+  sizesEl.innerHTML = '<div class="mo-label">Size</div>' +
+    ['XS','S','M','L','XL','XXL'].map(function(sz) {
+      return '<span class="ms-chip" data-type="size" data-val="' + sz + '">' + sz + '</span>';
+    }).join('');
+
+  // Qty buttons
+  overlay.querySelector('.modal-qty-minus').onclick = function() {
+    if (selectedQty > 1) {
+      selectedQty--;
+      overlay.querySelector('.modal-qty-val').textContent = selectedQty;
+      updateCard(modalCur);
+    }
+  };
+  overlay.querySelector('.modal-qty-plus').onclick = function() {
+    selectedQty++;
+    overlay.querySelector('.modal-qty-val').textContent = selectedQty;
+    updateCard(modalCur);
+  };
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  modalGoTo(0);
+}
+
+function closeModal() {
+  document.getElementById('collectionModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function modalGoTo(idx) {
+  modalCur = (idx + modalTotal) % modalTotal;
+  document.querySelector('#collectionModal .modal-track').style.transform =
+    'translateX(-' + (modalCur * 100) + '%)';
+  document.querySelectorAll('#collectionModal .ms-dot').forEach(function(d, i) {
+    d.classList.toggle('on', i === modalCur);
+  });
+  updateCard(modalCur);
+}
+
+// Wire up modal prev/next + close
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.getElementById('collectionModal');
+  if (!overlay) return;
+  overlay.querySelector('.ms-prev').addEventListener('click', () => modalGoTo(modalCur - 1));
+  overlay.querySelector('.ms-next').addEventListener('click', () => modalGoTo(modalCur + 1));
+  overlay.querySelector('.modal-close').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  let mTx = 0;
+  overlay.querySelector('.modal-slides').addEventListener('touchstart', e => { mTx = e.touches[0].clientX; }, { passive: true });
+  overlay.querySelector('.modal-slides').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - mTx;
+    if (Math.abs(dx) > 40) modalGoTo(dx < 0 ? modalCur + 1 : modalCur - 1);
+  }, { passive: true });
+});
+
+</script>
+
+<!-- COLLECTION MODAL -->
+<div class="modal-overlay" id="collectionModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-close" aria-label="Close">&#10005;</button>
+
+    <!-- Left: image slider -->
+    <div class="modal-slides">
+      <div class="modal-track"></div>
+      <button class="ms-arr ms-prev" aria-label="Previous">&#8592;</button>
+      <button class="ms-arr ms-next" aria-label="Next">&#8594;</button>
+      <div class="ms-dots"></div>
+      <div class="modal-swipe-hint">swipe for next design</div>
+    </div>
+
+    <!-- Right: product card info (changes per swipe) -->
+    <div class="modal-info">
+      <div class="modal-top">
+        <div class="modal-header-row">
+          <div class="modal-cat"></div>
+          <span class="modal-badge"></span>
+        </div>
+        <div class="modal-name"></div>
+        <div class="modal-price"></div>
+        <div class="modal-counter"></div>
+        <p class="modal-desc"></p>
+      </div>
+
+      <div class="modal-form">
+        <!-- Style picker -->
+        <div class="modal-styles mo-row"></div>
+
+        <!-- Size picker -->
+        <div class="modal-sizes mo-row"></div>
+
+        <!-- Quantity -->
+        <div class="mo-row">
+          <div class="mo-label">Quantity</div>
+          <div class="modal-qty">
+            <button class="modal-qty-minus" aria-label="Decrease">−</button>
+            <span class="modal-qty-val">1</span>
+            <button class="modal-qty-plus" aria-label="Increase">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-btns">
+        <a href="#" class="modal-btn-wa" target="_blank" rel="noopener">
+          <span>Order on Instagram ↗</span>
+        </a>
+        <a href="https://www.instagram.com/evara.clothing12" target="_blank" rel="noopener" class="modal-btn-sec">
+          Browse on Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
